@@ -41,13 +41,15 @@ class chassis {
 
         void testSpin();        // For debugging purposes
         void driveFwd( double dist, double vel, double minVel = 3, int brakoutCount = 8, bool waitForCompletion = true ); // The PID drive forward command 
+        void drivdFwd_simple(double dist, double vel, double sleepFor = 1000, double waitforCompletion = true); // A simple drive forward/reverse command that does not use PID, but instead spins the motors for a certain amount of time. This is useful for testing and debugging.
         void driveAccel( double dist, double vel, double accelPeriod = 15, double minVel = 3, int breakoutCount = 8, bool waitForCompletion = true); // The PID accelerate command 
         void pointTurn( double degrees, double vel, double minVel = 3, int breakoutCount = 12, bool waitForCompletion = true); // The PID point turn command 
+        void pointTurn_simple(double dist, double vel, double sleepFor = 1000, double waitforCompletion = true); // A simple point turn command that does not use PID, but instead spins the motors for a certain amount of time. This is useful for testing and debugging.
         void swingTurn( vex::turnType dir, double toTic, double vel, bool waitForCompletion = true );
         void diffDrive( double leftPower, double rightPower, double tics);
 
         void arcadeDrive( vex::controller *Controller, float deadband = 5.0 );                  // Default Arcade Control for driving
-        void arcadeDrive( vex::controller *Controller, float spline, float deadband = 5.0 );    // Accel based Arcade Control for driving - customizable!
+        void quadArcade( vex::controller *Controller, float spline, float deadband = 5.0 );    // Quadratic accel based Arcade Control for driving - customizable!
         void tankDrive( vex::controller *Controller, float deadband = 5.0 );                    // Default Tank Control for driving
 };
 

@@ -19,6 +19,15 @@ botOdom::botOdom( void ) :
   IMU(nullptr)
   {} 
 
+
+// CASE 1 - 1 DW (vertical), 1 IMU
+botOdom::botOdom( rotation *vertWheel, inertial *setIMU, const double sysRate ) :  
+  vWheel(vertWheel),
+  xG(0), yG(0), tG(0),
+  update_hz(sysRate),
+  IMU(setIMU)
+  {}   
+
 // CASE 2 - 2 DW (perpedicular to eachother), 1 IMU
 botOdom::botOdom( rotation *vertWheel, double offset_V, rotation *horWheel, double offset_H, inertial *setIMU, const double sysRate ) :  
   vOffset(offset_V), hOffset(offset_H),  

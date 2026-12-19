@@ -132,6 +132,12 @@ void chassis::driveFwd( double dist, double maxVel, double minVel, int breakoutC
   return;
 }
 
+void chassis::drivdFwd_simple(double dist, double vel, double sleepFor, double waitforCompletion){
+  leftDB->spinFor(dist, deg, vel, velocityUnits::pct, false);
+  rightDB->spinFor(dist, deg, vel, velocityUnits::pct, waitforCompletion);
+  task::sleep(sleepFor);
+}
+
 void chassis::driveAccel( double dist, double vel, double accelPeriod, double minVel, int breakoutCount, bool waitCompletion ) {
   // Initialize local PID, absolute minimum velocity, and How many times it should update in a second (std = 50 hz, don't go above 100 hz)
   PID anglePID(drivePID[0], drivePID[1], drivePID[2]); // create PID instance
@@ -226,6 +232,12 @@ void chassis::pointTurn( double angle, double vel, double minVel, int breakoutCo
   return;
 }
 
+void chassis::pointTurn_simple(double dist, double vel, double sleepFor, double waitforCompletion){
+  leftDB->spinFor(dist, deg, vel, velocityUnits::pct, false);
+  rightDB->spinFor(-dist, deg, vel, velocityUnits::pct, waitforCompletion);
+  task::sleep(sleepFor);
+}
+
 void chassis::swingTurn( turnType dir, double toTic, double vel, bool waitForCompletion ){ // Example of a differential swing turn, default units for is motor 
   double ticSum;   // initialize counter
   vel = fabs(vel); // makes positive velocity standard
@@ -305,7 +317,7 @@ void chassis::arcadeDrive( controller *Controller, float deadband ) { // Standar
   }
 }
 
-void chassis::arcadeDrive( controller *Controller, float spline, float deadband ){ // accel curve code (spline < .50 = decel response, .50 = linear response, > .50 = accel response)
+void chassis::quadArcade( controller *Controller, float spline, float deadband ){ // quadratic accel curve code (spline 0 = quadratic response, 1 = linear response)
   float startY = 0, endY = 1; 
   float throttle, turn, outputL, outputR;
   if ( fabs(Controller->Axis3.position()) >= deadband ) { throttle = Controller->Axis3.position()/100.0; }

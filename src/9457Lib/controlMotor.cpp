@@ -175,6 +175,7 @@ void controlMotor::pidRotate( double target, double maxVel, double minVel ) {
   }
 }
 
+
 /*
 void controlMotor::pidAccel( double target, double maxVel, double minVel, double accelPeriod ) {
   // Initialize local PID, absolute minimum velocity, and How many times it should update in a second (std = 50 hz, don't go above 100 hz)

@@ -33,6 +33,7 @@ class botOdom {
         
         botOdom( void );                                                                                                            // Empty Odom Constructor - mainly for testing
         botOdom( vex::rotation *vertWheel, double offset_V, vex::rotation *horWheel, double offset_H, vex::inertial *setIMU, const double updateRate );      // Primary Odom Constructor - 2 Deadwheels with offsets from the tracking center
+        botOdom( vex::rotation *vertWheel, vex::inertial *setIMU, const double sysRate );
 
         void initializeSystem( void );                                       // Used as an initialization function - change as you see fit.
 
